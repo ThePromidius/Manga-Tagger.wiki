@@ -183,13 +183,6 @@ Set to true to enable JSON TCP logging
 - Default: `false`
 
 
-
-
-
-
-
-
-
 # Exceptions
 
 Create a file named "exceptions.json" in your configured "data" folder to force MT to fetch metadata of a specific manga.
