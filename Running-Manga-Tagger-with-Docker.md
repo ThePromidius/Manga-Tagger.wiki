@@ -34,7 +34,7 @@ services:
       - MANGA_TAGGER_DB_AUTH_SOURCE=admin
       - MANGA_TAGGER_DB_SELECTION_TIMEOUT=10000
 
-      # Logging Settigns
+      # Logging Settings
       - MANGA_TAGGER_LOGGING_LEVEL=info
       - MANGA_TAGGER_LOGGING_CONSOLE=true
       - MANGA_TAGGER_LOGGING_FILE=true
@@ -89,7 +89,7 @@ These are what each volume is for. Change your values in your docker-compose.yml
 ### MANGA_TAGGER_IMAGE_COVER
 Should MangaTagger append the series cover to every chapter. 
 
-Values: `true`|`false`
+- Values: `true`|`false`
 
 ### MANGA_TAGGER_ADULT_RESULT
 Enable adult result.
@@ -97,25 +97,90 @@ This setting may give wrong manga match.
 
 Make sure the input manga title is as accurate as possible if enabling this or it may confuse Anilist's search.
 
-Values: `true`|`false`
+- Values: `true`|`false`
 
 
 ## Debug Settings
 ### MANGA_TAGGER_DRY_RUN
 Set to true to prevent Manga Tagger from certain processing
-
-Values: `true`|`false` Default: `false`
+- Values: `true`|`false`
+- Default: `false`
 
 ### MANGA_TAGGER_DB_INSERT
 Disable Manga Tagger from inserting records into the database while set to false
-Values: `true`|`false` Default: `false`
+- Values: `true`|`false`
+- Default: `false`
 
 ### MANGA_TAGGER_RENAME_FILE
-Disable Manga Tagger from renaming files while set to false
-Values: `true`|`false` Default: `false`
+Disable Manga Tagger from renaming files when set to false
+- Values: `true`|`false`
+- Default: `false`
+
+### MANGA_TAGGER_WRITE_COMICINFO
+Disable Manga Tagger from writing the comicinfo.xml to files while set to false
+- Values: `true`|`false`
+- Default: `false`
 
 
+### MANGA_TAGGER_THREADS
+Define an amount of worker threads for Manga Tagger to spawn
+- Default: `8`
+### MANGA_TAGGER_MAX_QUEUE_SIZE
+Define the maximum size the file queue should be for worker threads
+- Default: `0`
 
+
+## Database Settings
+Manga-Tagger lets you use your own mongo-db settings. Leave the default values if you are not using an external db
+### MANGA_TAGGER_DB_NAME
+Define the name of your database
+- Default: `manga_tagger` (recommended)
+### MANGA_TAGGER_DB_HOST_ADDRESS
+Define the hostname/IP address of your database
+- Default: `mangatagger-db`
+### MANGA_TAGGER_DB_PORT
+Define the port of your database
+- Default: `27017`
+### MANGA_TAGGER_DB_USERNAME
+Define the username used to connect to your database
+- Default: `manga_tagger`
+### MANGA_TAGGER_DB_PASSWORD
+Define the password used to connect to your database
+- Default: `Manga4LYFE`
+### MANGA_TAGGER_DB_AUTH_SOURCE
+Define the authentication table used for your defined username
+- Default: `admin`
+### MANGA_TAGGER_DB_SELECTION_TIMEOUT
+Define the server selection timeout (in milliseconds) which depends on your network connection and server configuration
+- Default: `10000`
+
+
+## Logging Settings
+
+### MANGA_TAGGER_LOGGING_LEVEL
+The type of messages that should be logged
+- Values: `info`|`debug`
+- Default: `info`
+### MANGA_TAGGER_LOGGING_CONSOLE
+Set to true to enable console logging
+- Values: `true`|`false`
+- Default: `true`
+### MANGA_TAGGER_LOGGING_FILE
+Set to true to enable file-based loggin
+- Values: `true`|`false`
+- Default: `true`
+### MANGA_TAGGER_LOGGING_JSON
+Set to true to enable JSON logging to file (used for DataDog integration)
+- Values: `true`|`false`
+- Default: `false`
+### MANGA_TAGGER_LOGGING_TCP
+Set to true to enable TCP logging
+- Values: `true`|`false`
+- Default: `false`
+### MANGA_TAGGER_LOGGING_JSONTCP
+Set to true to enable JSON TCP logging
+- Values: `true`|`false`
+- Default: `false`
 
 
 
