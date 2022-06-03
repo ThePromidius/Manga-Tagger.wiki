@@ -10,12 +10,12 @@ services:
       - PGID=1000
       - TZ=Europe/Paris
       - UMASK=022 #optional
-
-      - MANGA_TAGGER_DEBUG_MODE=false
-
+      # User Settings
       - MANGA_TAGGER_IMAGE_COVER=false
       - MANGA_TAGGER_ADULT_RESULT=false
 
+      # Debug Settings
+      - MANGA_TAGGER_DEBUG_MODE=false
       - MANGA_TAGGER_DRY_RUN=false
       - MANGA_TAGGER_DB_INSERT=false
       - MANGA_TAGGER_RENAME_FILE=false
@@ -24,6 +24,7 @@ services:
       - MANGA_TAGGER_THREADS=8
       - MANGA_TAGGER_MAX_QUEUE_SIZE=0
 
+      #  Database Settings
       - MANGA_TAGGER_DB_NAME=manga_tagger
       - MANGA_TAGGER_DB_HOST_ADDRESS=mangatagger-db
       - MANGA_TAGGER_DB_PORT=27017
@@ -32,6 +33,7 @@ services:
       - MANGA_TAGGER_DB_AUTH_SOURCE=admin
       - MANGA_TAGGER_DB_SELECTION_TIMEOUT=10000
 
+      # Logging Settigns
       - MANGA_TAGGER_LOGGING_LEVEL=info
       - MANGA_TAGGER_LOGGING_CONSOLE=true
       - MANGA_TAGGER_LOGGING_FILE=true
@@ -62,14 +64,16 @@ services:
       MONGO_INITDB_DATABASE: manga_tagger
     restart: unless-stopped
 ```
-
+## User Setitngs
 ### MANGA_TAGGER_IMAGE_COVER
 Should MangaTagger append the series cover to every chapter. Values: true|false
 ### MANGA_TAGGER_ADULT_RESULT
 Enable adult result. Values: true|false
 This setting may give wrong manga match.
 Make sure the input manga title is as accurate as possible if enabling this or it may confuse Anilist's search.
-## Exceptions
+
+# Exceptions
+
 Create a file named "exceptions.json" in your configured "data" folder to force MT to fetch metadata of a specific manga.
 To make it clearer here's an example.
 ```json
