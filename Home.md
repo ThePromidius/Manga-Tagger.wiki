@@ -12,3 +12,5 @@ input Files still have to be named like this (they can be in their own %MANGA% d
 * Slightly increased filename parsing capability
 * Docker image available
 * Manga specific configuration
+
+# [WIKI PAGE - RUN WITH DOCKER](https://github.com/ThePromidius/Manga-Tagger/wiki/Running-Manga-Tagger-with-Docker)
