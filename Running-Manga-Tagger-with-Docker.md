@@ -8,13 +8,14 @@ services:
     environment:
       - PUID=1000
       - PGID=1000
+      # timezone
       - TZ=Europe/Paris
       - UMASK=022 #optional
       # User Settings
       - MANGA_TAGGER_IMAGE_COVER=false
       - MANGA_TAGGER_ADULT_RESULT=false
 
-      # Debug Settings
+      # Debug Settings (DEVELOPMENT SETTING ONLY)
       - MANGA_TAGGER_DEBUG_MODE=false
       - MANGA_TAGGER_DRY_RUN=false
       - MANGA_TAGGER_DB_INSERT=false
@@ -97,6 +98,32 @@ This setting may give wrong manga match.
 Make sure the input manga title is as accurate as possible if enabling this or it may confuse Anilist's search.
 
 Values: `true`|`false`
+
+
+## Debug Settings
+### MANGA_TAGGER_DRY_RUN
+Set to true to prevent Manga Tagger from certain processing
+
+Values: `true`|`false` Default: `false`
+
+### MANGA_TAGGER_DB_INSERT
+Disable Manga Tagger from inserting records into the database while set to false
+Values: `true`|`false` Default: `false`
+
+### MANGA_TAGGER_RENAME_FILE
+Disable Manga Tagger from renaming files while set to false
+Values: `true`|`false` Default: `false`
+
+
+
+
+
+
+
+
+
+
+
 
 # Exceptions
 
