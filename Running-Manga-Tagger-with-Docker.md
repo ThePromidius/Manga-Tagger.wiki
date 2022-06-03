@@ -64,7 +64,26 @@ services:
       MONGO_INITDB_DATABASE: manga_tagger
     restart: unless-stopped
 ```
-## User Setitngs
+## User Settings
+
+### Volume Mounts
+There's 4 volume paths that you must change
+
+
+This setting has the following structure `<Path/In/Host>:<Path/In/Container>`
+
+`<Path/In/Host>` means the path in the system where docker is installed
+
+`<Path/In/Container>` Is a virtual path that will be created in the container. This should not be modified or Manga-Tagger won't work
+
+**Note**: Mind the `:` that separates both values.
+
+- `/path/to/config` - Where the config of MangaTagger is stored
+- `/path/to/library` - The library where the files will be moved to
+- `/path/to/downloads` - The folder where the downloads arrive to. Manga-Tagger watches new files created and moved and process them
+- `/path/to/mangatagger/db` - The folder where the database will be stored
+
+
 ### MANGA_TAGGER_IMAGE_COVER
 Should MangaTagger append the series cover to every chapter. Values: true|false
 ### MANGA_TAGGER_ADULT_RESULT
