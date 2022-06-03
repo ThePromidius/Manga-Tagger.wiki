@@ -78,6 +78,7 @@ This setting has the following structure `<Path/In/Host>:<Path/In/Container>`
 
 **Note**: Mind the `:` that separates both values.
 
+These are what each volume is for. Change your values in your docker-compose.yml
 - `/path/to/config` - Where the config of MangaTagger is stored
 - `/path/to/library` - The library where the files will be moved to
 - `/path/to/downloads` - The folder where the downloads arrive to. Manga-Tagger watches new files created and moved and process them
@@ -85,11 +86,17 @@ This setting has the following structure `<Path/In/Host>:<Path/In/Container>`
 
 
 ### MANGA_TAGGER_IMAGE_COVER
-Should MangaTagger append the series cover to every chapter. Values: true|false
+Should MangaTagger append the series cover to every chapter. 
+
+Values: `true`|`false`
+
 ### MANGA_TAGGER_ADULT_RESULT
-Enable adult result. Values: true|false
+Enable adult result.
 This setting may give wrong manga match.
+
 Make sure the input manga title is as accurate as possible if enabling this or it may confuse Anilist's search.
+
+Values: `true`|`false`
 
 # Exceptions
 
