@@ -69,3 +69,20 @@ Should MangaTagger append the series cover to every chapter. Values: true|false
 Enable adult result. Values: true|false
 This setting may give wrong manga match.
 Make sure the input manga title is as accurate as possible if enabling this or it may confuse Anilist's search.
+## Exceptions
+Create a file named "exceptions.json" in your configured "data" folder to force MT to fetch metadata of a specific manga.
+To make it clearer here's an example.
+```json
+{
+  "Shi ni Modori, Subete wo Sukuu Tame ni Saikyou He to Itaru": {
+    "anilist_title": "Shi ni Modori, Subete wo Sukuu Tame ni Saikyou He to Itaru @comic",
+    "format": "MANGA",
+    "adult": false
+  }
+}
+```
+Our series title is `Shi ni Modori, Subete wo Sukuu Tame ni Saikyou He to Itaru`
+
+AniList only finds the light novel entry. 
+
+When this exception is created, AniList will search `Shi ni Modori, Subete wo Sukuu Tame ni Saikyou He to Itaru @comic` in its database thus returning the actual Manga entry.
